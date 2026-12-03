@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
@@ -20,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  referrer: "no-referrer-when-downgrade",
   title: {
     default: `${SITE_CONFIG.name} — Free Online Accessibility & WCAG 2.2 Toolkit`,
     template: `%s | ${SITE_CONFIG.name}`,
@@ -69,6 +71,18 @@ export default function RootLayout({
           </main>
           <Footer />
         </ThemeProvider>
+        <Script id="hilltopads-zone-7687433" strategy="afterInteractive">
+          {`(function(moo){
+var d = document,
+    s = d.createElement('script'),
+    l = d.currentScript || d.scripts[d.scripts.length - 1];
+s.settings = moo || {};
+s.src = "\\/\\/juvenilechoice.com\\/bkXWVqsed.GOlX0PYJWLco\\/feDmN9yuRZNUVlMk\\/PQTPcz2-OiDkcg0\\/MrzHMhtRNfzHYT4wNLzPQhz\\/NRwo";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})`}
+        </Script>
       </body>
     </html>
   );

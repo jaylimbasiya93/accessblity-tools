@@ -52,10 +52,9 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-semibold text-[var(--text)]">4. Advertising &amp; Third-Party Services</h2>
           <p>
-            When third-party advertising (such as Google AdSense) is enabled in designated reserved
-            slots outside tool workspaces, those providers may use standard advertising cookies or
-            consent signals in accordance with applicable privacy regulations and their own privacy
-            policies.
+            When third-party advertising (such as Google AdSense or HilltopAds) is enabled,
+            those providers may use standard advertising cookies or consent signals in accordance
+            with applicable privacy regulations and their own privacy policies.
           </p>
         </section>
 

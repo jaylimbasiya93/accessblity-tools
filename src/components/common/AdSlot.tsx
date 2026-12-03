@@ -1,3 +1,11 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+interface HilltopScriptElement extends HTMLScriptElement {
+  settings?: Record<string, unknown>;
+}
+
 export function AdSlot({
   placement,
   variant = "horizontal",
@@ -5,11 +13,44 @@ export function AdSlot({
   placement: string;
   variant?: "horizontal" | "sidebar";
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (variant !== "sidebar" || !containerRef.current) return;
+    const container = containerRef.current;
+    container.innerHTML = "";
+
+    const script = document.createElement("script") as HilltopScriptElement;
+    script.settings = {};
+    script.src =
+      "//juvenilechoice.com/bCX.VNspd/Gwle0TYGW/cq/qe-mI9/u/ZgU_lNkSPvTscy2/O/Dwc/0vN/jXkMt/N/zuYm4xNfzVQv3XM/ww";
+    script.async = true;
+    script.referrerPolicy = "no-referrer-when-downgrade";
+
+    container.appendChild(script);
+
+    return () => {
+      container.innerHTML = "";
+    };
+  }, [variant, placement]);
+
   // CLS-safe reserved container placed strictly outside interactive tool workspaces
   const sizeClass =
     variant === "sidebar"
       ? "min-h-[250px] w-full"
       : "min-h-[100px] w-full";
+
+  if (variant === "sidebar") {
+    return (
+      <aside
+        aria-label={`Advertisement (${placement})`}
+        className={`no-print flex items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-2 ${sizeClass}`}
+        data-ad-placement={placement}
+      >
+        <div ref={containerRef} className="flex w-full items-center justify-center" />
+      </aside>
+    );
+  }
 
   return (
     <aside
