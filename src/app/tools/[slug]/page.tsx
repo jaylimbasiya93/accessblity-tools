@@ -109,13 +109,8 @@ export default async function ToolDetailPage({
       {/* Interactive Tool Workspace */}
       <ToolWorkspace tool={tool} />
 
-      {/* AdSlot placed strictly below the working tool interface */}
-      <div className="my-10">
-        <AdSlot placement={`tool-below-workspace-${tool.slug}`} />
-      </div>
-
       {/* Explanatory & Educational Content */}
-      <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
         <div className="space-y-10">
           {/* 2. What It Does & 3. Who Should Use */}
           <section className="grid gap-6 sm:grid-cols-2">
@@ -244,8 +239,8 @@ export default async function ToolDetailPage({
           <FaqAccordion items={tool.faqs} title={`${tool.name} — FAQs`} />
         </div>
 
-        {/* Desktop Sidebar: Guides & Non-Intrusive Ad Slot */}
-        <aside className="space-y-6">
+        {/* Sidebar: Guides & Non-Intrusive Ad Slot */}
+        <aside className="space-y-6 lg:sticky lg:top-24">
           {relatedGuides.length > 0 && (
             <div className="surface-card p-5">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -269,9 +264,7 @@ export default async function ToolDetailPage({
             </div>
           )}
 
-          <div className="hidden lg:block">
-            <AdSlot placement={`tool-sidebar-${tool.slug}`} variant="sidebar" />
-          </div>
+          <AdSlot placement={`tool-sidebar-${tool.slug}`} variant="sidebar" />
         </aside>
       </div>
 

@@ -106,31 +106,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-        <AdSlot placement="home-below-hero" />
-      </div>
-
-      {/* Section 3: Popular Tools */}
+      {/* Section 3: Popular Tools + Sidebar */}
       <section aria-labelledby="popular-tools-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="grid gap-8 lg:grid-cols-[1fr_300px] lg:items-start">
           <div>
-            <h2 id="popular-tools-heading" className="text-2xl font-bold tracking-tight text-[var(--text)]">
-              Popular Accessibility Tools
-            </h2>
-            <p className="mt-1 text-sm text-[var(--text-muted)]">
-              Start immediately with our most widely used browser-local testers and generators.
-            </p>
-          </div>
-          <Link href="/tools" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline">
-            View all 126 tools
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 id="popular-tools-heading" className="text-2xl font-bold tracking-tight text-[var(--text)]">
+                  Popular Accessibility Tools
+                </h2>
+                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                  Start immediately with our most widely used browser-local testers and generators.
+                </p>
+              </div>
+              <Link href="/tools" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline">
+                View all 126 tools
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {POPULAR_TOOLS.slice(0, 9).map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {POPULAR_TOOLS.slice(0, 9).map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-6 lg:sticky lg:top-24">
+            <AdSlot placement="home-sidebar" variant="sidebar" />
+          </div>
         </div>
       </section>
 

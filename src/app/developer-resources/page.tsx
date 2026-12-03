@@ -4,6 +4,7 @@ import { TOOL_MAP } from "@/data/tools";
 import { GUIDES } from "@/data/guides";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { ToolCard } from "@/components/common/ToolCard";
+import { AdSlot } from "@/components/common/AdSlot";
 import { absoluteUrl } from "@/lib/seo/site-config";
 
 export const metadata: Metadata = {
@@ -43,35 +44,43 @@ export default function DeveloperResourcesPage() {
         </p>
       </header>
 
-      <section className="mb-12">
-        <h2 className="mb-5 text-xl font-bold text-[var(--text)]">
-          Essential Engineering Tools
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {devTools.map((t) => (
-            <ToolCard key={t.slug} tool={t} />
-          ))}
-        </div>
-      </section>
+      <div className="grid gap-8 lg:grid-cols-[1fr_300px] lg:items-start">
+        <div>
+          <section className="mb-12">
+            <h2 className="mb-5 text-xl font-bold text-[var(--text)]">
+              Essential Engineering Tools
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {devTools.map((t) => (
+                <ToolCard key={t.slug} tool={t} />
+              ))}
+            </div>
+          </section>
 
-      <section className="border-t border-[var(--border)] pt-10">
-        <h2 className="mb-5 text-xl font-bold text-[var(--text)]">Engineering Guides</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {GUIDES.filter((g) =>
-            ["HTML & Semantics", "ARIA & Engineering", "Keyboard & Focus"].includes(g.category)
-          ).map((g) => (
-            <Link
-              key={g.slug}
-              href={`/guides/${g.slug}`}
-              className="surface-card p-5 hover:border-[var(--accent)]/50"
-            >
-              <span className="text-xs font-medium text-[var(--violet)]">{g.category}</span>
-              <h3 className="mt-1.5 font-semibold text-[var(--text)]">{g.title}</h3>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{g.summary}</p>
-            </Link>
-          ))}
+          <section className="border-t border-[var(--border)] pt-10">
+            <h2 className="mb-5 text-xl font-bold text-[var(--text)]">Engineering Guides</h2>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {GUIDES.filter((g) =>
+                ["HTML & Semantics", "ARIA & Engineering", "Keyboard & Focus"].includes(g.category)
+              ).map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`/guides/${g.slug}`}
+                  className="surface-card p-5 hover:border-[var(--accent)]/50"
+                >
+                  <span className="text-xs font-medium text-[var(--violet)]">{g.category}</span>
+                  <h3 className="mt-1.5 font-semibold text-[var(--text)]">{g.title}</h3>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{g.summary}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+
+        <aside className="space-y-6 lg:sticky lg:top-24">
+          <AdSlot placement="developer-resources-sidebar" variant="sidebar" />
+        </aside>
+      </div>
     </div>
   );
 }

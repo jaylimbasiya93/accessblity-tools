@@ -73,23 +73,25 @@ export default async function CategoryDetailPage({
         </div>
       </header>
 
-      <section aria-labelledby="cat-tools-heading">
-        <h2 id="cat-tools-heading" className="mb-5 text-xl font-bold text-[var(--text)]">
-          Tools in {cat.shortName}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
-        </div>
-      </section>
+      <div className="grid gap-8 lg:grid-cols-[1fr_300px] lg:items-start">
+        <section aria-labelledby="cat-tools-heading">
+          <h2 id="cat-tools-heading" className="mb-5 text-xl font-bold text-[var(--text)]">
+            Tools in {cat.shortName}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {tools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        </section>
 
-      <div className="my-10">
-        <AdSlot placement={`category-${cat.slug}`} />
+        <div className="space-y-6 lg:sticky lg:top-24">
+          <AdSlot placement={`category-sidebar-${cat.slug}`} variant="sidebar" />
+        </div>
       </div>
 
       {guides.length > 0 && (
-        <section aria-labelledby="cat-guides-heading" className="border-t border-[var(--border)] pt-10">
+        <section aria-labelledby="cat-guides-heading" className="mt-10 border-t border-[var(--border)] pt-10">
           <h2 id="cat-guides-heading" className="mb-5 text-xl font-bold text-[var(--text)]">
             Related Accessibility Guides
           </h2>

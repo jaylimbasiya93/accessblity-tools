@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { WCAG_CRITERIA } from "@/data/wcag-criteria";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { AdSlot } from "@/components/common/AdSlot";
 import { absoluteUrl } from "@/lib/seo/site-config";
 
 export const metadata: Metadata = {
@@ -71,49 +72,57 @@ export default function WcagGuidePage() {
         ))}
       </section>
 
-      <section className="mb-12">
-        <h2 className="mb-4 text-2xl font-bold text-[var(--text)]">
-          What&apos;s New in WCAG 2.2 ({new22.length} Criteria)
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {new22.map((c) => (
-            <article key={c.id} className="surface-card p-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
-                  {c.number} · Level {c.level}
-                </span>
-                <span className="text-xs text-[var(--text-muted)]">{c.principle}</span>
-              </div>
-              <h3 className="mt-2 text-base font-semibold text-[var(--text)]">{c.title}</h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{c.summary}</p>
-              <p className="mt-2 text-xs text-[var(--text-muted)]">
-                <strong>How to test:</strong> {c.howToTest}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="grid gap-8 lg:grid-cols-[1fr_300px] lg:items-start">
+        <div>
+          <section className="mb-12">
+            <h2 className="mb-4 text-2xl font-bold text-[var(--text)]">
+              What&apos;s New in WCAG 2.2 ({new22.length} Criteria)
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {new22.map((c) => (
+                <article key={c.id} className="surface-card p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
+                      {c.number} · Level {c.level}
+                    </span>
+                    <span className="text-xs text-[var(--text-muted)]">{c.principle}</span>
+                  </div>
+                  <h3 className="mt-2 text-base font-semibold text-[var(--text)]">{c.title}</h3>
+                  <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{c.summary}</p>
+                  <p className="mt-2 text-xs text-[var(--text-muted)]">
+                    <strong>How to test:</strong> {c.howToTest}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
 
-      <section className="surface-subtle p-6">
-        <h2 className="text-lg font-semibold text-[var(--text)]">Official W3C References</h2>
-        <ul className="mt-3 space-y-2 text-sm text-[var(--accent)]">
-          <li>
-            <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
-              W3C WCAG 2.2 Specification <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
-              How to Meet WCAG 2.2 Quick Reference <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
-              WAI-ARIA Authoring Practices Guide (APG) <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </li>
-        </ul>
-      </section>
+          <section className="surface-subtle p-6">
+            <h2 className="text-lg font-semibold text-[var(--text)]">Official W3C References</h2>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--accent)]">
+              <li>
+                <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
+                  W3C WCAG 2.2 Specification <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
+                  How to Meet WCAG 2.2 Quick Reference <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
+                  WAI-ARIA Authoring Practices Guide (APG) <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <aside className="space-y-6 lg:sticky lg:top-24">
+          <AdSlot placement="wcag-guide-sidebar" variant="sidebar" />
+        </aside>
+      </div>
     </div>
   );
 }

@@ -65,7 +65,7 @@ export default async function GuideDetailPage({
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -78,7 +78,8 @@ export default async function GuideDetailPage({
         ]}
       />
 
-      <article className="space-y-10">
+      <div className="grid gap-10 lg:grid-cols-[1fr_300px] lg:items-start">
+        <article className="space-y-10">
         <header className="border-b border-[var(--border)] pb-8">
           <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
             <span className="rounded-full bg-[var(--violet-soft)] px-3 py-1 font-semibold text-[var(--violet)]">
@@ -154,8 +155,6 @@ export default async function GuideDetailPage({
           </section>
         ))}
 
-        <AdSlot placement={`guide-bottom-${guide.slug}`} />
-
         {guide.faqs.length > 0 && <FaqAccordion items={guide.faqs} />}
 
         {relatedTools.length > 0 && (
@@ -163,7 +162,7 @@ export default async function GuideDetailPage({
             <h2 className="mb-5 text-xl font-bold text-[var(--text)]">
               Interactive Tools for This Guide
             </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               {relatedTools.map((t) => (
                 <ToolCard key={t.slug} tool={t} />
               ))}
@@ -189,6 +188,11 @@ export default async function GuideDetailPage({
           </section>
         )}
       </article>
+
+      <aside className="space-y-6 lg:sticky lg:top-24">
+        <AdSlot placement={`guide-sidebar-${guide.slug}`} variant="sidebar" />
+      </aside>
+      </div>
     </div>
   );
 }
